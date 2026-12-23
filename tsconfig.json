@@ -1,15 +1,24 @@
 {
   "extends": "astro/tsconfigs/strict",
-  "include": [
-    ".astro/types.d.ts",
-    "**/*",
-    ".intlayer/**/*.ts"
-  ],
-  "exclude": [
-    "dist"
-  ],
   "compilerOptions": {
     "jsx": "react-jsx",
-    "jsxImportSource": "react"
-  }
+    "jsxImportSource": "react",
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "paths": {
+      "solid-js": ["./node_modules/solid-js/types/index.d.ts"],
+      "solid-js/web": ["./node_modules/solid-js/web/types/index.d.ts"],
+      "solid-js/store": ["./node_modules/solid-js/store/types/index.d.ts"]
+    }
+  },
+  "include": [
+    ".astro/types.d.ts",
+    "src",
+    "db",
+    "astro.config.ts",
+    "intlayer.config.ts",
+    ".intlayer/types/*.ts"
+  ],
+  "exclude": ["dist"]
 }
